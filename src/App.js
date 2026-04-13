@@ -1,24 +1,26 @@
 import logo from './logo.svg';
 import './App.css';
+import { useEffect, useState } from 'react';
+import axios from 'axios'
+import { NavLink } from 'react-router-dom';
+import { Outlet } from 'react-router-dom';
 
 function App() {
+  
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className='container-fluid'>
+      <div className='row justify-content-center'>
+        <div className='col-sm-10 d-flex gap-5'>
+            <NavLink to='home'>Home</NavLink>
+            <NavLink to='paste'>paste</NavLink>
+            <NavLink to='view'>view</NavLink>
+        </div>
+        <div className="col-md-10 border" style={{ height: "90vh" }}>
+            <Outlet></Outlet>
+          </div>
+      </div>
     </div>
+    
   );
 }
 
